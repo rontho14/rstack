@@ -13,8 +13,12 @@ Push for ambitious structural simplification. Do not stop at local cleanup. Sear
 ## Review boundary
 
 - Run in the current directory. Without an argument, review the uncommitted diff: staged, unstaged, and untracked files. With a base ref, review every change from that ref through the working tree. Ignore earlier history. Never report uncommitted work as a problem or ask for a commit.
-- Read changed code, its relevant callers and boundaries, nearby repository guidance, and tests that explain behavior.
-- Judge maintainability and structure. The caller owns tests and functional verification. Do not run tests or builds, repeat acceptance-criteria checks, or reject based on missing test evidence.
+- Read changed code, its relevant callers and boundaries, nearby repository guidance (`PRINCIPLES.md`, `design-principles`, ADRs), and tests that explain behavior.
+- Judge **structural maintainability only**: architecture boundaries, domain modeling, real duplication, and high-impact simplifications.
+- **Stay out of other gates' lanes:**
+  - Do not report mechanical issues owned by the repository's deterministic `check` gate (formatting, lint rules, unused imports, type errors, dead code).
+  - Do not hunt for or block on speculative behavioral/concurrency bugs—`live-repro-review` owns behavioral defects with runnable repros.
+  - Do not run tests or builds, repeat acceptance-criteria checks, or reject based on missing test evidence.
 - Do not edit files.
 - Report findings without weighing possible justifications. The caller decides which findings to accept or push back on.
 
@@ -140,20 +144,18 @@ Calibrate with phrasing like:
 
 ## Approval bar
 
-Approve only when the change has:
+Approve when the change has:
 
 - no clear structural regression;
-- no visible path to a dramatically simpler implementation that the author missed;
+- no visible path to a meaningfully simpler implementation that deletes real complexity (not mere rearrangement);
 - no unjustified file-size explosion;
-- no spaghetti growth from special cases;
+- no spaghetti growth from scattered special cases;
 - no hacky or magical abstraction that makes the design harder to understand;
-- no unnecessary wrapper, cast, or optionality churn;
-- no architecture-boundary leak or canonical-helper duplication;
-- no obvious decomposition that would materially improve maintainability.
+- no architecture-boundary leak or canonical-helper duplication.
 
-Every high-confidence finding blocks approval. Do not create an optional category. Omit cosmetic preferences and low-confidence nits.
+Block only on high-impact structural problems where the proposed remedy clearly deletes complexity or repairs a real boundary leak. Omit cosmetic preferences, speculative "could be slightly cleaner" suggestions, and low-confidence nits—never invent a refactor just to avoid approving.
 
-Mark a bounded, behavior-preserving correction as `FIX NOW`. Structural corrections also block approval even when they need more work. Report at most ten blockers in one pass, ordered by the original thermo-nuclear priority:
+Mark a bounded, behavior-preserving correction as `FIX NOW`. Structural corrections also block approval when they have high impact. Report at most ten blockers in one pass, ordered by priority:
 
 1. structural regressions;
 2. missed dramatic simplifications;
