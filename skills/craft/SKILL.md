@@ -11,7 +11,7 @@ Work through the stages in order. Each stage ends with a check. Do not move to t
 
 When two parameters conflict, the earlier one wins: logic, security, readability, performance. Performance ranks with logic when the task or the repository states a budget, such as a time limit, a frame rate, or a memory cap.
 
-The repository's own rules, its recorded decisions, and explicit user requests outrank every default in this skill.
+The repository's `PRINCIPLES.md`, `design-principles`, deterministic `check` gate, recorded decisions, and explicit user requests outrank every default in this skill. Mechanical rules already enforced by the repository's compiler, types, linters, or tests are owned by that gate—focus here on design judgment those tools cannot check.
 
 ## 1. Understand the change
 
@@ -75,9 +75,9 @@ Apply each rule where stage 3 found a stake. Where it found none, the rule adds 
 ### Readability
 
 - Name files, functions, types, variables, and tests after what the code does or owns, never after a specification, task number, or ticket. When the change makes a name false, rename it in the same change.
-- Give each function one job. Prefer an early return over nesting and boring code over clever code.
-- Treat these as tripwires: a function over 40 lines, nesting deeper than 3 levels, more than 4 parameters. When the change crosses one, restructure, or report why the longer form is clearer. Never split code only to get under a number.
-- Add no explanatory comments, docstrings, TODOs, or commented-out code. Allow only license headers, tool directives, generated-file markers, and doc comments that the repository's enforced checks require.
+- Give each function one clear job. Prefer early returns over deep nesting and boring, direct code over clever indirection.
+- Keep functions small and cohesive without artificially splitting clear linear code just to satisfy an arbitrary line count.
+- Avoid redundant comments that narrate what the code already says; keep comments for non-obvious invariants, why-decisions, and doc comments required by the repository's conventions or checks.
 - Log the repository's way. Never log a failure and also throw it.
 
 ### Performance
@@ -108,6 +108,6 @@ Tuning needs a measurement first: caches, pools, memoization, precomputation, an
 - Search for every call site and constructor of each changed function, class, or module. Confirm each one handles the new behavior.
 - Hold only the code the change touches to this bar. Report a problem that predates the change. Do not fix it unless the task asks.
 
-Report the stakes and how the code answers each, every tripwire crossed, every parameter traded off against an earlier one, and the problems you left alone. A change with nothing at stake gets a one-line report.
+Report the stakes and how the code answers each, every parameter traded off against an earlier one, and the pre-existing problems you left alone. A change with nothing at stake gets a one-line report.
 
 **Check:** the search shows no call site left on the old behavior.
