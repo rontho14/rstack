@@ -10,7 +10,7 @@ A portable collection of Agent Skills, engineering principles, and a language-ag
 
 ### 1. Bootstrap a repository (once per repo, any language)
 
-Install the skills you want plus [PRINCIPLES.md](./PRINCIPLES.md), then run **`/setup`**:
+Install the skills plus [PRINCIPLES.md](./PRINCIPLES.md), then run **`/setup`**:
 - Inspects the repository's language(s), build tools, and CI.
 - Researches primary-source, high-precision mechanical checks for that language (correctness, frequency, <10% effective false positives—no vanity style theater):
   1. **Architecture & boundaries** (compiler visibility, import-boundary rules)
@@ -78,12 +78,12 @@ Or ask your agent directly:
 
 ```text
 Inspect the skills in https://github.com/rontho14/rstack, copy PRINCIPLES.md and the
-selected skill directories (preserving companion files) into .agents/skills/, and run /setup.
+skill directories (preserving companion files) into .agents/skills/, and run /setup.
 ```
 
 ---
 
-## Skill catalog
+## Skill catalog (23 skills)
 
 ### Setup & principles
 | Skill | Purpose |
@@ -103,11 +103,8 @@ selected skill directories (preserving companion files) into .agents/skills/, an
 | [`second-opinion`](./skills/second-opinion/SKILL.md) | Fresh adversarial review of a plan or spec before implementation |
 | [`create-tasks`](./skills/create-tasks/SKILL.md) | Turn an approved spec into dependency-ordered, risk-tagged `TASKS.md` |
 | [`grill-me`](./skills/grill-me/SKILL.md) | Stress-test a plan or decision through focused rounds of independent questions |
-| [`ask-me`](./skills/ask-me/SKILL.md) | Structured clarification interview for ambiguous requests |
-| [`lazy-plan`](./skills/lazy-plan/SKILL.md) | Lightweight planning for small, well-understood tasks |
-| [`council`](./skills/council/SKILL.md) | Gather multiple independent perspectives on a hard decision |
 
-### Implementation & review
+### Build & review
 | Skill | Purpose |
 |---|---|
 | [`implement`](./skills/implement/SKILL.md) | Deliver tasks sequentially through deterministic gates, `live-repro-review`, and bounded `code-judo` |
@@ -116,33 +113,17 @@ selected skill directories (preserving companion files) into .agents/skills/, an
 | [`live-repro-review`](./skills/live-repro-review/SKILL.md) | Adversarial bug/security/concurrency/perf review that blocks only on runnable failing repros |
 | [`code-judo`](./skills/code-judo/SKILL.md) | Strict structural simplification and maintainability review |
 | [`test-audit`](./skills/test-audit/SKILL.md) | Audit and prune low-value, duplicative, or implementation-coupled tests |
-| [`debug`](./skills/debug/SKILL.md) | Systematic root-cause debugging workflow |
-| [`create-pr`](./skills/create-pr/SKILL.md) | Prepare and open clean pull requests |
 
 ### Verification, hardening & skill evolution
 | Skill | Purpose |
 |---|---|
-| [`correct`](./skills/correct/SKILL.md) | Turn mistakes agents keep repeating into architecture, types, lint, or test checks (adapted from `pstack`) |
-| [`create-verification-skill`](./skills/create-verification-skill/SKILL.md) | Generate a project-local skill that drives and proves real app behavior (adapted from `pstack`) |
-| [`maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | Keep a project-local verification skill and feature map honest as code changes (adapted from `pstack`) |
-| [`create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | Formally verify critical concurrency, state-machine, or parser invariants (adapted from `pstack`) |
-| [`maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | Re-sync formal verification models and proofs after code changes (adapted from `pstack`) |
-| [`statechart`](./skills/statechart/SKILL.md) | Check TLA+ models or Lean 4 proofs and render plain-English Mermaid charts and bug paths (adapted from `pstack`) |
+| [`correct`](./skills/correct/SKILL.md) | Turn mistakes agents keep repeating into architecture, types, lint, or test checks |
+| [`create-verification-skill`](./skills/create-verification-skill/SKILL.md) | Generate a project-local skill that drives and proves real app behavior |
+| [`maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | Keep a project-local verification skill and feature map honest as code changes |
+| [`create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | Formally verify critical concurrency, state-machine, or parser invariants |
+| [`maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | Re-sync formal verification models and proofs after code changes |
+| [`statechart`](./skills/statechart/SKILL.md) | Check TLA+ models or Lean 4 proofs and render plain-English Mermaid charts and bug paths |
 | [`eval-skills`](./skills/eval-skills/SKILL.md) | Run blinded A/B evaluations and ablation cuts on skill edits using real repo cases |
-
-### Knowledge, search & maintenance
-| Skill | Purpose |
-|---|---|
-| [`okf-setup`](./skills/okf-setup/SKILL.md) | Establish or migrate a repository's OKF v0.2 documentation bundle |
-| [`map-codebase`](./skills/map-codebase/SKILL.md) | Map repository sections in parallel for OKF synthesis |
-| [`better-grep`](./skills/better-grep/SKILL.md) | Token-efficient repository search protocol |
-| [`docs-sync`](./skills/docs-sync/SKILL.md) | Keep OKF documentation consistent after changes |
-| [`create-adr`](./skills/create-adr/SKILL.md) | Record or supersede consequential architecture decisions |
-| [`add-design-reference`](./skills/add-design-reference/SKILL.md) | Adopt actionable design references with scoped routers |
-| [`unslop`](./skills/unslop/SKILL.md) | Tighten and clarify user-facing technical prose |
-| [`fix-maven-vulnerabilities`](./skills/fix-maven-vulnerabilities/SKILL.md) | Remediate Maven dependency vulnerabilities cleanly |
-| [`fix-node-vulnerabilities`](./skills/fix-node-vulnerabilities/SKILL.md) | Remediate Node package vulnerabilities cleanly |
-| [`get-card (business-map)`](./skills/get-card%20%28business-map%29/SKILL.md) | Retrieve work-item context from Businessmap |
 
 ---
 
@@ -161,3 +142,10 @@ Example:
 ```yaml
 description: MUST use whenever producing user-facing prose, including explanations, plans, documentation, reviews, and summaries.
 ```
+
+## Attribution
+
+Adapted third-party skills retain their individual source links and MIT licenses:
+- [`cursor/plugins`](https://github.com/cursor/plugins/tree/main/pstack) (`pstack` & `cursor-team-kit`, MIT) — `tdd`, `code-judo`, `correct`, `create-/maintain-verification-skill`, `create-/maintain-formal-verification-skill`, `statechart`
+- [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT) — `grill-me`, `research`
+- [`openclaw/openclaw`](https://github.com/openclaw/openclaw/tree/main/.agents/skills/test-audit) (MIT) — `test-audit`
