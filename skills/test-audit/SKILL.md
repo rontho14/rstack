@@ -51,7 +51,7 @@ Before judging a candidate, read the complete test and its production owner, ent
 
 ## Discovery
 
-Keep discovery read-only and report evidence before editing. Use `better-grep` for searches. For broad scope, split discovery into parallel read-only lanes along the repository's top-level ownership boundaries, plus one cross-cutting sweep for the junk patterns, when the host can run subagents.
+Keep discovery read-only and report evidence before editing. For broad scope, split discovery into parallel read-only lanes along the repository's top-level ownership boundaries, plus one cross-cutting sweep for the junk patterns, when the host can run subagents.
 
 Outside campaign mode, prefer a few high-confidence candidates over a large speculative inventory.
 
@@ -97,7 +97,7 @@ Discover the repository's test, format, lint, and changed-file gate commands fro
 
 ## Landing and continuation
 
-Commit, push, or open a pull request only when authorized; use `create-pr` when it is installed. Land one coherent change at a time. After landing, refresh from the default branch and rerun read-only discovery for the next high-confidence batch.
+Commit, push, or open a pull request only when authorized. Land one coherent change at a time. After landing, refresh from the default branch and rerun read-only discovery for the next high-confidence batch.
 
 ## Handoff
 
@@ -113,4 +113,4 @@ Report:
 
 ## Source and license
 
-Adapted from OpenClaw's [`test-audit`](https://github.com/openclaw/openclaw/tree/5050eb796c4ec58f301cf20fd5269e506a257c8d/.agents/skills/test-audit), licensed under the [MIT License](https://github.com/openclaw/openclaw/blob/5050eb796c4ec58f301cf20fd5269e506a257c8d/LICENSE). The verbatim import lives in `vendor/openclaw`.
+Adapted from OpenClaw's [`test-audit`](https://github.com/openclaw/openclaw/tree/5050eb796c4ec58f301cf20fd5269e506a257c8d/.agents/skills/test-audit), licensed under the [MIT License](https://github.com/openclaw/openclaw/blob/5050eb796c4ec58f301cf20fd5269e506a257c8d/LICENSE).

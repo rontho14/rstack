@@ -48,9 +48,10 @@ If the invocation is `done`, follow [Done](#done). Otherwise follow [Before](#be
 
 Tell them the pipeline from here with `<id>` and real paths filled in, then stop:
 
-1. Run `/create-spec <id>` in a fresh session to write `<spec-dir>/<id>/SPEC.md` from `<own-it-dir>/work/<id>.md`.
-2. Run `/second-opinion` on `<spec-dir>/<id>` and save the unedited review to `<own-it-dir>/review/<id>.md`.
-3. After triaging findings and resolving blocking questions, run `/create-tasks <spec-dir>/<id>`, then `/implement` on `<spec-dir>/<id>/TASKS.md`.
+1. If `<own-it-dir>/work/<id>.md` rests on an unverified runtime, OS, concurrency, or performance bet (check step 8, "what would make this wrong"), run `/empirical-research` first and record the measured result under `non-repo facts discovered` in `<own-it-dir>/work/<id>.md`. Pivot before speccing if falsified.
+2. Run `/create-spec <id>` in a fresh session to write `<spec-dir>/<id>/SPEC.md` from `<own-it-dir>/work/<id>.md`.
+3. Run `/second-opinion` on `<spec-dir>/<id>` and save the unedited review to `<own-it-dir>/review/<id>.md`.
+4. After triaging findings (using `/empirical-research` to settle any unverified assumption or mechanism fork) and resolving blocking questions, run `/create-tasks <spec-dir>/<id>`, then `/implement` on `<spec-dir>/<id>/TASKS.md`.
 
 ## Done
 
@@ -61,4 +62,5 @@ Tell them the pipeline from here with `<id>` and real paths filled in, then stop
 3. Run the verification commands named in the spec's `Verification oracle` (or the verified sentence in older specs) in that repository. Show each command and its output before any summary. If any evidence requires manual inspection, ask them to bring it and wait.
 4. Update the session note at `<own-it-dir>/work/<id>.md` with a `Done review` section. Include the spec path, the branch comparison, the commands and outputs or evidence they brought, where the result differs from the spec, and what the check showed.
 5. Quiz them one question at a time. Cover what the check proved, what it did not prove, which decisions were made, and what was missed. Then ask the four topics from `work/<id>.md` again, about the code that was built. When the built result differs from the spec, ask about that difference.
-6. The work is done when they can answer. Write the shipped record at `<own-it-dir>/shipped/<id>.md`: the decisions, what the check proved, what it did not prove, their answers, and the spec path.
+6. The work is done when they can answer. Write the shipped record at `<own-it-dir>/shipped/<id>.md`: the decisions, what the check proved, what it did not prove, their answers, the spec path, any durable architectural tradeoff worth adding to `design-principles`, and any 2-line agent/skill friction case (commit SHA + task + failure) for future `/eval-skills` runs.
+7. If an agent repeated the same mistake class during implementation or review, remind them to run `/correct` so the repository enforces the fix mechanically.

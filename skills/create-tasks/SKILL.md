@@ -16,13 +16,10 @@ tasks: `TASKS.md` is the ledger **`implement`** drives.
 ```
 conversation       → specs written → [human approval gate]
 /create-tasks      → writes specs/NNN-…/TASKS.md   ← you are here
-/implement         → runs the per-task implement → code-judo loop on TASKS.md
+/implement         → runs deterministic gate per task, live-repro review on high-risk tasks + finish, and bounded code-judo at finish
 ```
 
-`implement` takes tasks one at a time. Each task gets its own implementation pass, a fresh
-`code-judo` review loop that repeats until the review approves, and its own commit. That loop
-carries a fixed overhead whatever the task's size, which is why sizing is the core of this
-skill.
+`implement` takes tasks one at a time. Every task passes the repository's deterministic gate and gets its own commit; high-risk tasks also get a `live-repro-review` pass before moving on, and the full spec build gets both `live-repro-review` and bounded `code-judo`. Sizing keeps each task independently verifiable and easy to review.
 
 ## Inputs
 
@@ -172,6 +169,7 @@ in its header, one task block per task, and the dependency graph.
 - `Success Criteria` trace back to the task's acceptance scenarios, or, for a foundation task
   or a task with no acceptance scenarios, to the tests it carries. `implement` proves them
   before review; the `code-judo` reviewer never sees `TASKS.md`.
+- `Risk` is `high` when the task touches concurrency or state machines, untrusted input parsing, security or trust boundaries, OS hooks or privileges, hot-path resource budgets, or persistence/recovery; otherwise `standard`. `implement` runs `live-repro-review` on every `high` task in addition to the full spec build.
 - Every task starts `Status: PENDING` and `Review Rejections: 0`. `implement` owns these
   fields from here on.
 - The pre-review gate line names the commands that lint, test, and build the code the

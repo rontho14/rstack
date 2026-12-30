@@ -42,10 +42,11 @@ Walk through the findings one at a time. Give each one state:
 - **Accepted**: the plan changes.
 - **Rejected**: record the user's reason.
 - **Deferred**: the plan stays unchanged for now.
+- **Needs empirical check**: the finding flags an unverified runtime, OS, concurrency, or performance assumption, or proposes a competing mechanism that prose cannot settle. Run `/empirical-research` to settle it with measured evidence, then move the finding to **Accepted** or **Rejected** before editing the plan.
 
 When the user chooses an alternative approach, write the `to-theory` translate-back brief for it in the plan's terms and have the user confirm the brief before editing.
 
-**Check:** every finding has a state.
+**Check:** every finding has a resolved state (**Accepted**, **Rejected**, or **Deferred**).
 
 ## 5. Edit what was accepted
 
