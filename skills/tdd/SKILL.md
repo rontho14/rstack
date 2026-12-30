@@ -19,7 +19,7 @@ A new unit test is useful when it:
 
 Do not add a unit test for trivial delegation, declarations, generated code, framework behavior, private implementation details, or an already-covered outcome. Reject tests dominated by mocks, timing, broad infrastructure, unrelated fixtures, or setup churn.
 
-When a useful unit test is unavailable, choose the cheapest executable check that can catch the likely failure. Use the coverage-tool decision recorded by `setup`; do not invent a new dependency or policy during implementation.
+When a useful unit test is unavailable, choose the cheapest executable check that can catch the likely failure. Use the coverage-tool policy recorded in `AGENTS.md` (or established by `setup`); do not invent a new dependency or policy during implementation.
 
 ## Workflow
 
@@ -33,7 +33,7 @@ When a useful unit test is unavailable, choose the cheapest executable check tha
 6. Make the production change that satisfies the check, following `craft` when it is installed.
 7. Rerun the focused check and confirm it passes.
 8. Run adjacent tests, type checks, lint, or integration checks only when the changed boundary makes them relevant.
-9. Measure coverage using the repository policy established by `setup`.
+9. Measure coverage using the repository policy recorded in `AGENTS.md` (established by `setup`).
 
 If a new test passes before the production change or fails for an unrelated reason, fix the test or choose a better check before coding. Never change a test merely to accept wrong behavior, weaken a valid assertion, or hide a regression.
 
@@ -48,9 +48,9 @@ If a new test passes before the production change or fails for an unrelated reas
 
 ## Coverage
 
-Require at least 80% line coverage of new and changed production code. Use the command and measurement method selected during `setup`.
+Require at least 80% line coverage of new and changed production code. Use the command and measurement method recorded in `AGENTS.md` during `setup`.
 
-If the repository cannot measure new and changed coverage, follow the alternative recorded by `setup`. Do not substitute whole-repository coverage, add tooling, or silently waive the threshold during the coding task.
+If the repository cannot measure new and changed coverage, follow the alternative recorded in `AGENTS.md`. Do not substitute whole-repository coverage, add tooling, or silently waive the threshold during the coding task.
 
 ## Completion evidence
 
