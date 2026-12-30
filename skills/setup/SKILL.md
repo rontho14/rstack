@@ -1,35 +1,43 @@
 ---
 name: setup
-description: Use after installing rstack, when the user invokes setup, or when material repository workflow changes require installed skills and companions to be adapted.
+description: Use only when the user explicitly invokes /setup to bootstrap a repository's language-specific deterministic quality gate, principles baseline, and workflow commands for rstack.
+disable-model-invocation: true
 ---
 
 # Setup
 
-Adapt the installed rstack files in place. They belong to the user.
+Configure the host repository's deterministic quality gate and workflow baseline for any programming language. **Do not modify or prune installed skill files**—skills stay clean and portable; repository-specific configuration belongs in the repository itself.
 
 ## Process
 
-1. Inspect the repository, every installed rstack skill and companion, adopted design concepts, and the host runtime's rule capabilities.
-2. Identify durable constraints or workflow decisions an agent cannot reliably infer from nearby files.
-3. When `tdd` is installed, discover how the repository measures line coverage for new and changed code. If it cannot enforce the 80% threshold, make the missing command or alternative a material `grill-me` decision and record the settled policy in the installed guidance.
-4. Run `grill-me` to resolve material choices the repository cannot answer.
-5. For each adopted design concept, derive the repository files and artifacts it governs.
-6. Prepare one concise preview: affected files, evidence, material rewrites, and thin runtime-rule routers.
-7. Obtain one approval, then apply the full preview.
-8. Validate edited Markdown, skill names, dependencies, companion references, rule scopes, and concept links.
-9. After successful setup, ask whether the user wants to delete this one-time setup skill.
+1. **Inspect the repository.**
+   - Identify the language(s), build system, test runner, existing linters, CI workflows, `AGENTS.md`, and `PRINCIPLES.md`.
+   - If the repository has no code or build manifest yet, note that and prepare a Day-1 gate spec rather than installing empty tooling prematurely.
 
-## Editing rules
+2. **Research effective mechanical gates for this language.**
+   - Use `research` against **primary sources** (official compiler/toolchain docs, empirical bug studies, official linter design criteria) for the repository's specific language(s)—never copy generic noisy presets from memory.
+   - Filter every candidate check against three strict criteria: **correctness** (real bug classes, not style), **frequency** (worth running on every task), and **precision** (<10% effective false positives). Reject vanity/style linters and noisy default rules.
+   - Cover three layers:
+     1. **Architecture & boundaries:** compiler/module visibility and import-boundary rules (for example, `internal/` + `depguard` in Go, ArchUnit/module rules in Java, dependency boundary rules in TypeScript, workspace crates in Rust, import-linter in Python).
+     2. **High-precision static analysis:** real bug-class checks (unhandled errors, nullability/exhaustiveness, resource leaks, reachable vulnerability checks).
+     3. **Runtime, concurrency, and test rigor:** race/sanitizer checks, leak detection, deterministic concurrency testing, fuzzing for parsers/untrusted inputs, statistically sound benchmarking (`benchstat`, `hyperfine`, Criterion, JMH, or equivalent), and diff-scoped mutation testing.
 
-- Change only affected skills, agents, templates, scripts, and rules.
-- Use focused rewrites. Preserve purpose, triggers, safety rules, attribution, and unrelated local edits.
-- Keep instructions minimal and agent-agnostic. Ordinary paths, tools, and conventions stay discoverable at runtime.
-- Embed only durable exceptions and explicit user decisions.
-- Reference repository guidance only when indispensable; inline only essential constraints.
-- Remove generic branches made irrelevant by proven repository constraints.
-- When the runtime supports scoped rules, generate thin routers that require reading applicable design concepts; do not copy their principles into rules.
-- Do not edit application code or run its builds and tests.
+3. **Propose one lean Day-1 setup and get approval.**
+   - Present one concise proposal covering:
+     - **Single deterministic gate command** (for example, `just check`, `make check`, or the repository's native runner) that runs identically locally and in CI—starting minimal on a clean baseline (Layers 1–2 + core tests/race/leak checks).
+     - **Subsystem-triggered upgrades** (fuzzing on the first parser, benchmarks on the first hot path, diff-scoped mutation testing on core branching, `/create-verification-skill` and `/create-formal-verification-skill` once runnable surfaces or critical invariants exist) so nothing is over-built on Day 1.
+     - **Principles & `AGENTS.md` wiring:** install `PRINCIPLES.md` if absent, record the single `check` command and coverage measurement method (or approved alternative for `tdd`) in `AGENTS.md`, and note where repo-specific tradeoffs live (`design-principles`).
+   - Ask a clarifying question **only** if something genuinely blocks (such as conflicting build tools or a missing toolchain). Do not run a multi-round interview.
+
+4. **Apply and prove.**
+   - After one approval, write the gate configuration, single `check` entrypoint, CI wiring (if the repository uses CI), `PRINCIPLES.md` (if absent), and `AGENTS.md` gate reference.
+   - **Run the `check` command once** to prove it passes cleanly against the current codebase. Fix configuration errors before finishing; never weaken a check to silence a real failure.
+   - Leave all installed skill files untouched.
+
+5. **Wrap up.**
+   - Report the exact `check` command, configured tools (with primary-source rationale), deferred subsystem triggers, and verification output.
+   - Ask whether the user wants to delete this one-time `setup` skill.
 
 ## Reruns
 
-Treat current installed files as authoritative. Preview and patch only instructions made stale by repository changes. Do not regenerate files or create a second adaptation convention.
+Inspect the current gate configuration and `AGENTS.md` as authoritative. Propose and apply only targeted updates for new languages, new subsystems reaching a trigger, or stale commands. Never add speculative rules—new checks for recurring mistakes belong to `/correct`.
